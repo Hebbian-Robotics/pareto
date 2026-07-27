@@ -1,0 +1,20 @@
+[package]
+name = "pareto-index"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+pareto-index-backfill = { workspace = true }
+pareto-index-core = { workspace = true }
+pareto-index-ingest = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+pareto-storage = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,49 @@
+[package]
+name = "pareto-server-handlers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+axum = { workspace = true }
+futures = { workspace = true }
+headers = { workspace = true }
+nutype = { workspace = true }
+secrecy = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+pareto-analytics = { workspace = true }
+pareto-api-types = { workspace = true }
+pareto-embed = { workspace = true }
+pareto-http-dto = { workspace = true }
+pareto-index = { workspace = true }
+pareto-jobs = { workspace = true }
+pareto-jobs-postgres = { workspace = true }
+pareto-temporal = { workspace = true }
+pareto-lerobot = { workspace = true }
+pareto-media = { workspace = true }
+pareto-search = { workspace = true }
+pareto-server-core = { workspace = true }
+pareto-storage = { workspace = true }
+strum = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+tower-http = { workspace = true }
+tower = { workspace = true }
+tracing = { workspace = true }
+utoipa = { workspace = true }
+utoipa-axum = { workspace = true }
+utoipa-scalar = { workspace = true }
+
+[dev-dependencies]
+arrow-array = { workspace = true }
+arrow-schema = { workspace = true }
+lancedb = { workspace = true }
+parquet = { workspace = true }
+reqwest = { workspace = true }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

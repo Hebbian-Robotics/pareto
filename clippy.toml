@@ -1,0 +1,14 @@
+# Proper nouns that read as identifiers to clippy's `doc_markdown` lint but are
+# product/library names, so they must not be forced into backticks in prose.
+# `..` extends (rather than replaces) clippy's built-in valid-ident list.
+doc-valid-idents = ["SigLIP", ".."]
+
+# Parking a Tokio worker prevents the wrapping task from being polled again, so
+# step timeouts cannot fire, activity heartbeats stall, and the worker slot is
+# never released. Code that needs async results must itself be async, and
+# CPU/blocking work moves to `spawn_blocking`, never the other way around.
+disallowed-methods = [
+    { path = "futures::executor::block_on", reason = "parks the Tokio worker: timeouts cannot fire, heartbeats stall, and the slot never frees; make the caller async instead of bridging" },
+    { path = "tokio::runtime::Handle::block_on", reason = "same wedge as futures::executor::block_on when reached from a runtime worker; make the caller async instead of bridging" },
+    { path = "tokio::task::block_in_place", reason = "silently degrades the worker pool and panics on a current-thread runtime; make the caller async, or move CPU/blocking work into spawn_blocking" },
+]

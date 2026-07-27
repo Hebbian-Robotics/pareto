@@ -1,0 +1,192 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/acquisition",
+    "crates/storage",
+    "crates/lerobot",
+    "crates/dataset-ingestion",
+    "crates/embed",
+    "crates/media",
+    "crates/index-core",
+    "crates/index-ingest",
+    "crates/index-backfill",
+    "crates/index",
+    "crates/search-ranking",
+    "crates/search",
+    "crates/consistency-analysis",
+    "crates/analytics",
+    "crates/api-types",
+    "crates/api-client",
+    "crates/fleet",
+    "crates/jobs",
+    "crates/jobs-postgres",
+    "crates/temporal",
+    "crates/http-dto",
+    "crates/http-client-utils",
+    "crates/server-core",
+    "crates/server-handlers",
+    "crates/server",
+    "crates/cli",
+]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/Hebbian-Robotics/pareto"
+
+[workspace.dependencies]
+# workspace crates
+pareto-storage = { path = "crates/storage" }
+pareto-acquisition = { path = "crates/acquisition" }
+pareto-lerobot = { path = "crates/lerobot" }
+pareto-dataset-ingestion = { path = "crates/dataset-ingestion" }
+pareto-embed = { path = "crates/embed" }
+pareto-media = { path = "crates/media" }
+pareto-index-core = { path = "crates/index-core" }
+pareto-index-ingest = { path = "crates/index-ingest" }
+pareto-index-backfill = { path = "crates/index-backfill" }
+pareto-index = { path = "crates/index" }
+pareto-search-ranking = { path = "crates/search-ranking" }
+pareto-search = { path = "crates/search" }
+pareto-consistency-analysis = { path = "crates/consistency-analysis" }
+pareto-analytics = { path = "crates/analytics" }
+pareto-api-types = { path = "crates/api-types" }
+pareto-api-client = { path = "crates/api-client" }
+pareto-fleet = { path = "crates/fleet" }
+pareto-jobs = { path = "crates/jobs" }
+pareto-jobs-postgres = { path = "crates/jobs-postgres" }
+pareto-http-dto = { path = "crates/http-dto" }
+pareto-http-client-utils = { path = "crates/http-client-utils" }
+pareto-server-core = { path = "crates/server-core" }
+pareto-server-handlers = { path = "crates/server-handlers" }
+
+# durable job orchestration: Temporal (Cloud or self-hosted; the choice is
+# connection configuration only). The Rust SDK is Public Preview, so all use
+# stays behind the pareto-temporal adapter crate.
+pareto-temporal = { path = "crates/temporal" }
+temporalio-client = "0.5.0"
+temporalio-common = "0.5.0"
+temporalio-macros = "0.5.0"
+temporalio-sdk = "0.5.0"
+temporalio-sdk-core = "0.5.0"
+temporalio-workflow = "0.5.0"
+
+# control-plane database (catalog + authoritative job records).
+sqlx = { version = "0.9.0", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "json",
+    "migrate",
+    "macros",
+] }
+uuid = { version = "1.24.0", features = ["v4", "v7"] }
+# canonical job-spec hashing for deterministic backfill workflow ids
+sha2 = "0.11.0"
+pareto-server = { path = "crates/server" }
+
+# async runtime + errors + serialization
+tokio = { version = "1.53.1", features = ["full"] }
+# broadcast::Receiver -> Stream adapter for the SSE event bus
+tokio-stream = { version = "0.1.19", features = ["sync"] }
+anyhow = "1.0.104"
+thiserror = "2.0.19"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+# derived enum<->string maps for wire/label values (replaces hand matches)
+strum = { version = "0.28.0", features = ["derive"] }
+futures = "0.3.33"
+bytes = "1.12.1"
+csv = "1.4.0"
+async-trait = "0.1.91"
+rustix = { version = "1.1.4", features = ["fs"] }
+# retry loop + exponential backoff + jitter for the HTTP embedding/decode
+# clients, so we do not hand-maintain backoff math (only Retry-After parsing).
+backon = "1.6.0"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+
+# columnar data (arrow 58.x is pinned by lancedb 0.31.0 / lance =8.0.0)
+arrow-array = "58.3.0"
+arrow-schema = "58.3.0"
+parquet = { version = "58.3.0", features = ["arrow"] }
+# `gcs` pulls GCS support into lance/lance-io so `lancedb::connect("gs://...")`
+# works with a `google_storage_token` storage option (the stateless deploy path).
+lancedb = { version = "0.31.0", features = ["gcs"] }
+
+# storage abstraction (pareto-storage) backend. Pinned to 0.13 to MATCH the
+# version lance/lancedb already resolve (object_store 0.13.2), keeping a single
+# object_store in the tree — a newer 0.14 would compile a duplicate copy with a
+# second, incompatible `object_store::Error` type. `gcp` enables the GCS store.
+object_store = { version = "0.13.2", features = ["gcp"] }
+
+# media
+ffmpeg-sidecar = "2.5.2"
+tempfile = "3.27.0"
+fs2 = "0.4.3"
+walkdir = "2.5.0"
+# HTTP mocking for embed-client tests (dev-only)
+wiremock = "0.6"
+
+# NOTE: per-episode Rerun recordings (.rrd) are precomputed at INGEST by the
+# Python tool `tools/rrd-export` (rerun-sdk); the Rust `rerun` SDK is
+# deliberately NOT a workspace dependency — compiling it dominated clean-build
+# time — and the server serves the precomputed sidecar bytes.
+
+# embedding provider HTTP client + GCP auth
+reqwest = { version = "0.13.4", default-features = false, features = [
+    "json",
+    "query",
+    "rustls",
+    "stream",
+] }
+url = "2.5.8"
+base64 = "0.23.0"
+gcp_auth = "0.12.7"
+
+# server (versions validated by /tmp/axum-spike)
+axum = "0.8.9"
+utoipa = { version = "5.5.0", features = ["axum_extras"] }
+utoipa-axum = "0.2.0"
+utoipa-scalar = { version = "0.3.0", features = ["axum"] }
+tower-http = { version = "0.7.0", features = [
+    "compression-br",
+    "compression-gzip",
+    "cors",
+    "fs",
+] }
+tower = { version = "0.5.3", features = [
+    "limit",
+    "load-shed",
+    "make",
+    "timeout",
+    "util",
+] }
+
+# cli
+clap = { version = "4.6.4", features = ["derive", "env"] }
+# borderless human-readable tables; default features stay off (arrow-cast
+# already pulls it that way, and the tty/styling extras go unused).
+comfy-table = { version = "7.2.2", default-features = false }
+humantime = "2.4.0"
+eventsource-stream = "0.2.3"
+headers = "0.4.1"
+moka = { version = "0.12.15", features = ["future"] }
+nonempty = "0.12.0"
+nutype = { version = "0.7.0", features = ["serde"] }
+secrecy = "0.10.3"
+subtle = "2.6.1"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+needless_pass_by_value = "allow"
+unnecessary_wraps = "allow"
+missing_panics_doc = "allow"
+# Noisy pedantic lint that flags nearly every constructor/getter; it fires on
+# pub fns, so extracting DTO/error types into their own crate (pareto-http-dto)
+# newly surfaced ~40 of these. Consistent with the allows above.
+must_use_candidate = "allow"
+# Hard error, not a warning: the entries in clippy.toml's disallowed-methods
+# are runtime-wedge footguns proven in production (see each entry's reason).
+disallowed_methods = "deny"

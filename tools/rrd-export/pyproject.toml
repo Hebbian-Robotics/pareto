@@ -1,0 +1,40 @@
+[project]
+name = "rrd-export"
+version = "0.1.0"
+description = "Precomputes a Rerun recording (.rrd) for one LeRobot episode at pareto ingest time: AssetVideo entities embedding the already-encoded preview mp4s plus observation.state/action scalar timeseries from the episode parquet."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "numpy>=2.5.1",            #
+    "pyarrow>=25.0.0",
+    "rerun-sdk>=0.34.1,<0.35",
+]
+
+[project.scripts]
+rrd-export = "rrd_export.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.30,<0.12"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1", #
+    "ruff>=0.15.22",
+    "ty>=0.0.61",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "S", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+"tests/test_export.py" = ["S603", "S607"]
+"tests/test_spec.py" = ["S108"]
+
+[tool.ty.environment]
+python-version = "3.13"

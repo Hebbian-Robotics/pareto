@@ -1,0 +1,78 @@
+[project]
+name = "gpu-decode"
+version = "0.1.0"
+description = "Persistent NVIDIA NVDEC video decode sidecar for pareto ingest."
+# vLLM 0.25 ships Python 3.12, and PyNvVideoCodec 2.1 publishes wheels only
+# through CPython 3.12. Upgrade these together when NVIDIA adds newer wheels.
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.139.2,<1",
+    "lancedb>=0.34.0",
+    "numpy>=2.5.1,<3",
+    "opencv-python-headless>=5.0.0.93",
+    "pyarrow>=25.0.0",
+    "pynvvideocodec==2.1.0",
+    "pareto-episode-ordering",
+    "uvicorn[standard]>=0.51.0,<1",
+]
+
+[project.optional-dependencies]
+transcode = [
+    "torch==2.13.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.15.22",
+    "ty>=0.0.61",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+pareto-episode-ordering = { path = "packages/pareto-episode-ordering" }
+torch = [{ index = "pytorch-cu130", extra = "transcode" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "W",
+    "F",
+    "I",
+    "B",
+    "C4",
+    "UP",
+    "ANN",
+    "PTH",
+    "RET",
+    "SIM",
+    "S",
+    "TID",
+    "RUF",
+]
+ignore = ["E501", "B008", "C901", "RET504", "ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+"benchmarks/benchmark.py" = ["S603", "S607"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.ty.rules]
+division-by-zero = "error"
+deprecated = "error"
+unused-ignore-comment = "error"
+possibly-unresolved-reference = "error"

@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Class-toggled dark mode (Tailwind v4 removed darkMode config). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--font-sans:
+		ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+		sans-serif;
+	--font-mono:
+		ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas,
+		"Liberation Mono", monospace;
+
+	/* Graphite "ink" scale — cool, blue-tinted; the unlit lab. */
+	--color-ink-950: #0a0c0e;
+	--color-ink-900: #101317;
+	--color-ink-850: #14181d;
+	--color-ink-800: #1a2027;
+	--color-ink-700: #232b33;
+	--color-ink-600: #33404c;
+	--color-ink-500: #4c5a68;
+	--color-ink-400: #7b8894;
+	--color-ink-300: #a0aab4;
+	--color-ink-200: #c7ced5;
+	--color-ink-100: #e9edf1;
+
+	/* mark = human curation: selection, export, playhead, focus. */
+	--color-mark-600: #c9871f;
+	--color-mark-500: #e8a33d;
+	--color-mark-400: #f2b95f;
+	--color-mark-300: #f8d08f;
+
+	/* score = machine evidence: similarity scores, hit ticks, indexed. */
+	--color-score-600: #23a97c;
+	--color-score-500: #35c690;
+	--color-score-400: #5fdfab;
+	--color-score-300: #93eec8;
+
+	--color-alert-500: #e5655c;
+	--color-alert-400: #f0837b;
+
+	--animate-indeterminate: indeterminate-slide 1.4s ease-in-out infinite;
+
+	@keyframes indeterminate-slide {
+		0% {
+			left: -40%;
+		}
+		100% {
+			left: 110%;
+		}
+	}
+}
+
+@layer base {
+	html {
+		color-scheme: dark;
+	}
+	body {
+		@apply bg-ink-950 font-sans text-ink-200 antialiased;
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-mark-500);
+		outline-offset: 2px;
+	}
+	::selection {
+		background: color-mix(in srgb, var(--color-mark-500) 30%, transparent);
+	}
+}
+
+/* Uppercase tracked mono microlabel — the console's section voice. */
+@utility microlabel {
+	font-family: var(--font-mono);
+	font-size: 11px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+
+@utility scrollbar-slim {
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-ink-600) transparent;
+	&::-webkit-scrollbar {
+		height: 8px;
+		width: 8px;
+	}
+	&::-webkit-scrollbar-thumb {
+		border-radius: 4px;
+		background: var(--color-ink-600);
+	}
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+}

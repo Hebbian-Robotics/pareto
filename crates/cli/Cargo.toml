@@ -1,0 +1,45 @@
+[package]
+name = "pareto-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "pareto"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true }
+comfy-table = { workspace = true }
+futures = { workspace = true }
+humantime = { workspace = true }
+secrecy = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+pareto-analytics = { workspace = true }
+pareto-acquisition = { workspace = true }
+pareto-api-client = { workspace = true }
+pareto-api-types = { workspace = true }
+pareto-embed = { workspace = true }
+pareto-fleet = { workspace = true }
+pareto-index = { workspace = true }
+pareto-jobs = { workspace = true }
+pareto-lerobot = { workspace = true }
+pareto-media = { workspace = true }
+pareto-search = { workspace = true }
+pareto-server = { workspace = true }
+pareto-storage = { workspace = true }
+pareto-temporal = { workspace = true }
+strum = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tempfile = { workspace = true }

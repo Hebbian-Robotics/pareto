@@ -1,0 +1,2 @@
+# Preserve the authored import grouping across workspace package renames.
+reorder_imports = false

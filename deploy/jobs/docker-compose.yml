@@ -1,0 +1,108 @@
+# Self-hosted pareto with the durable jobs control plane:
+#   postgres  — dataset catalog (job state lives in Temporal)
+#   temporal  — durable job orchestration (queues, retries, recovery)
+#   api       — pareto serve, accepts requests and QUEUES jobs
+#   *-worker  — pareto workers, one per elastic capability class (gpu-media /
+#               cpu), each claiming its own task queue
+#
+# The gpu-embedding class is deliberately absent: its startup preflight
+# requires the SigLIP, GPU-decode, and clustering endpoints (PARETO_SIGLIP_URL,
+# PARETO_GPU_DECODE_URL, PARETO_CLUSTER_URL — see deploy/vm/ingest/.env.example),
+# which only the GPU ingest VMs provide.
+#
+# This local stack has the same service boundaries as a managed Postgres and
+# Temporal deployment; switching between them is connection configuration only
+# (PARETO_DATABASE_URL + TEMPORAL_ADDRESS/TEMPORAL_NAMESPACE/TEMPORAL_API_KEY).
+#
+# The api and workers share one image (the repo root Dockerfile) and one data
+# volume. Scale a class independently: `docker compose up --scale cpu-worker=3`.
+#
+#   docker compose -f deploy/jobs/docker-compose.yml up --build
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: pareto
+      POSTGRES_DB: pareto
+    volumes:
+      - control-plane:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pareto"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  temporal:
+    image: temporalio/auto-setup:1.28
+    environment:
+      DB: postgres12
+      DB_PORT: "5432"
+      POSTGRES_USER: postgres
+      POSTGRES_PWD: pareto
+      POSTGRES_SEEDS: postgres
+    ports:
+      - "7233:7233"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "temporal operator cluster health --address temporal:7233"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build:
+      context: ../..
+    command:
+      ["/app/pareto", "serve", "--port", "4800", "--data-dir", "/data"]
+    environment:
+      PARETO_DATABASE_URL: postgres://postgres:pareto@postgres:5432/pareto
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_NAMESPACE: default
+      PARETO_EMBED_PROVIDER: ${PARETO_EMBED_PROVIDER:-mock}
+    ports:
+      - "4800:4800"
+    volumes:
+      - pareto-data:/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      temporal:
+        condition: service_healthy
+
+  media-worker:
+    build:
+      context: ../..
+    command: ["/app/pareto", "worker", "--class", "gpu-media", "--data-dir", "/data"]
+    environment: &worker-environment
+      PARETO_DATABASE_URL: postgres://postgres:pareto@postgres:5432/pareto
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_NAMESPACE: default
+      PARETO_EMBED_PROVIDER: ${PARETO_EMBED_PROVIDER:-mock}
+    volumes:
+      - pareto-data:/data
+    depends_on: &worker-dependencies
+      postgres:
+        condition: service_healthy
+      temporal:
+        condition: service_healthy
+
+  cpu-worker:
+    build:
+      context: ../..
+    command: ["/app/pareto", "worker", "--class", "cpu", "--data-dir", "/data"]
+    environment:
+      <<: *worker-environment
+      # Required by the cpu worker's startup preflight (ordering backfills
+      # cluster episodes through this endpoint); `:?` makes `up` fail at
+      # interpolation time instead of leaving a crashlooping container.
+      PARETO_CLUSTER_URL: ${PARETO_CLUSTER_URL:?cpu workers need the clustering endpoint (see deploy/vm/ingest/.env.example)}
+    volumes:
+      - pareto-data:/data
+    depends_on: *worker-dependencies
+
+volumes:
+  control-plane:
+  pareto-data:

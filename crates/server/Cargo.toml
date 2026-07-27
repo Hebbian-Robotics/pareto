@@ -1,0 +1,15 @@
+[package]
+name = "pareto-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+pareto-http-dto = { workspace = true }
+pareto-jobs-postgres = { workspace = true }
+pareto-server-core = { workspace = true }
+pareto-server-handlers = { workspace = true }
+
+[lints]
+workspace = true

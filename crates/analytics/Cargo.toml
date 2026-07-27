@@ -1,0 +1,36 @@
+[package]
+name = "pareto-analytics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+arrow-array = { workspace = true }
+futures = { workspace = true }
+lancedb = { workspace = true }
+nonempty = { workspace = true }
+nutype = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+pareto-consistency-analysis = { workspace = true }
+pareto-embed = { workspace = true }
+pareto-index = { workspace = true }
+pareto-lerobot = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+# Synthetic-index tests fabricate LanceDB tables and need the schema types.
+arrow-schema = { workspace = true }
+# Consistency tests fabricate minimal LeRobot data parquets to exercise the
+# trajectory business rules through their public API.
+parquet = { workspace = true }
+# Tests open a fabricated index over a local Storage handle.
+pareto-storage = { workspace = true }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,38 @@
+[package]
+name = "pareto-index-ingest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+arrow-array = { workspace = true }
+arrow-schema = { workspace = true }
+backon = { workspace = true }
+base64 = { workspace = true }
+bytes = { workspace = true }
+futures = { workspace = true }
+lancedb = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+sha2 = { workspace = true }
+pareto-embed = { workspace = true }
+pareto-index-core = { workspace = true }
+pareto-http-client-utils = { workspace = true }
+pareto-lerobot = { workspace = true }
+pareto-media = { workspace = true }
+pareto-storage = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+pareto-storage = { workspace = true, features = ["test-util"] }
+tokio = { workspace = true, features = ["test-util"] }
+wiremock = { workspace = true }
+
+[lints]
+workspace = true

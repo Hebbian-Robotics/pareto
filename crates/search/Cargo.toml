@@ -1,0 +1,31 @@
+[package]
+name = "pareto-search"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+arrow-array = { workspace = true }
+futures = { workspace = true }
+lancedb = { workspace = true }
+nutype = { workspace = true }
+serde = { workspace = true }
+pareto-embed = { workspace = true }
+pareto-index = { workspace = true }
+pareto-lerobot = { workspace = true }
+pareto-search-ranking = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+arrow-schema = { workspace = true }
+serde_json = { workspace = true }
+# Tests open a fabricated index over a local Storage handle.
+pareto-storage = { workspace = true }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

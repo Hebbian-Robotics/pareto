@@ -1,0 +1,28 @@
+[package]
+name = "pareto-http-dto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+# Server-side HTTP projections, domain-to-wire conversions, Axum error mapping,
+# and the SSE event bus. Shared client/server wire types are re-exported from
+# pareto-api-types; server-only types stay here because they reference the
+# index/analytics/search domains and Axum.
+[dependencies]
+pareto-api-types = { workspace = true, features = ["schema"] }
+pareto-index = { workspace = true }
+pareto-analytics = { workspace = true }
+pareto-search = { workspace = true }
+pareto-jobs = { workspace = true }
+pareto-embed = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+utoipa = { workspace = true }
+axum = { workspace = true }
+nutype = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }

@@ -1,0 +1,31 @@
+[package]
+name = "pareto-lerobot"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+arrow-array = { workspace = true }
+arrow-schema = { workspace = true }
+parquet = { workspace = true }
+nonempty = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+pareto-storage = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+# Object-store dataset sources read metadata/video/data over an async
+# `pareto_storage::Storage`. Async entry points await transfers directly and
+# move synchronous filesystem and parquet parsing work onto Tokio's blocking
+# pool. `futures` provides bounded concurrency for object-store materialization.
+futures = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tokio = { workspace = true }
+
+[lints]
+workspace = true

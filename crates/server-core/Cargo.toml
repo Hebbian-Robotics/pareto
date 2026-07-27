@@ -1,0 +1,47 @@
+[package]
+name = "pareto-server-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow = { workspace = true }
+axum = { workspace = true }
+futures = { workspace = true }
+lancedb = { workspace = true }
+moka = { workspace = true }
+reqwest = { workspace = true }
+rustix = { workspace = true }
+secrecy = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+pareto-acquisition = { workspace = true }
+pareto-analytics = { workspace = true }
+pareto-api-types = { workspace = true }
+pareto-dataset-ingestion = { workspace = true }
+pareto-embed = { workspace = true }
+pareto-http-dto = { workspace = true }
+
+pareto-index = { workspace = true }
+pareto-jobs = { workspace = true }
+pareto-jobs-postgres = { workspace = true }
+pareto-temporal = { workspace = true }
+pareto-lerobot = { workspace = true }
+pareto-media = { workspace = true }
+pareto-storage = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+subtle = { workspace = true }
+
+walkdir = { workspace = true }
+
+[dev-dependencies]
+arrow-array = { workspace = true }
+arrow-schema = { workspace = true }
+parquet = { workspace = true }
+wiremock = { workspace = true }
+
+[lints]
+workspace = true

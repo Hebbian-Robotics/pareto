@@ -1,0 +1,16 @@
+[package]
+name = "pareto-jobs-postgres"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+secrecy = { workspace = true }
+sqlx = { workspace = true }
+pareto-api-types = { workspace = true }
+pareto-jobs = { workspace = true }
+
+[lints]
+workspace = true

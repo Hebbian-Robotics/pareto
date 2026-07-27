@@ -1,0 +1,35 @@
+[package]
+name = "pareto-temporal"
+description = "Temporal adapter: the durable job transport (dispatcher + worker) behind the pareto-jobs ports"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+pareto-api-types.workspace = true
+pareto-jobs.workspace = true
+temporalio-client.workspace = true
+temporalio-common.workspace = true
+temporalio-macros.workspace = true
+temporalio-sdk.workspace = true
+temporalio-sdk-core.workspace = true
+temporalio-workflow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+
+[package.metadata.cargo-machete]
+# The #[workflow] proc-macro expands to temporalio_workflow:: references that
+# machete cannot see in the source.
+ignored = ["temporalio-workflow"]
+
+[lints]
+workspace = true

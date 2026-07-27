@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pareto.hebbianrobotics.com/sitemap.xml

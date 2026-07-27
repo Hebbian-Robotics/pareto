@@ -1,0 +1,36 @@
+[package]
+name = "pareto-storage"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+object_store = { workspace = true }
+# object_store's CredentialProvider trait is #[async_trait], so our bearer-token
+# provider impl must use the same attribute.
+async-trait = { workspace = true }
+bytes = { workspace = true }
+futures = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+fs2 = { workspace = true }
+tempfile = { workspace = true }
+uuid = { workspace = true }
+# Tokio supplies non-blocking local file transfers and the streamed-download
+# inactivity watchdog; tracing reports re-issued downloads.
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[features]
+# Exposes Storage::open_local_for_tests to other crates' test suites; enable
+# from a dev-dependency only.
+test-util = []
+
+[dev-dependencies]
+# start_paused tests fast-forward the download inactivity watchdog.
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true
