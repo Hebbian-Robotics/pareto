@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://pareto.hebbianrobotics.com">
+  <a href="https://hebbianrobotics.com">
     <img src="docs/assets/hebbian-logo-on-black.svg" alt="Hebbian Robotics" width="128">
   </a>
 </p>
@@ -9,8 +9,6 @@
 **High quality data curation for training AI models for robotics**
 
 <p align="center">
-  <a href="https://pareto.hebbianrobotics.com"><strong>Try hosted Pareto</strong></a>
-  ·
   <a href="https://hebbianrobotics.com/blog/youtube-system-design-for-robotics-data-infrastructure"><strong>Read the architecture deep dive</strong></a>
 </p>
 
@@ -40,8 +38,7 @@ without treating their data infrastructure as a black box.
 The community edition is self-hostable and is a practical fit for local
 evaluation and trusted, single-organization deployments. Teams that want a
 managed experience, production support, enterprise integrations, or stronger
-multi-tenant isolation can [try hosted Pareto](https://pareto.hebbianrobotics.com)
-or [get in touch with Hebbian Robotics](https://hebbianrobotics.com).
+multi-tenant isolation can [get in touch with us](https://hebbianrobotics.com).
 
 ## What Pareto does
 
